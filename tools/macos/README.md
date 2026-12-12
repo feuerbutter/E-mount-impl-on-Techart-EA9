@@ -4,14 +4,14 @@ This native Mac port uses the LM-EA9 USB protocol from [ea9flash.py](../ea9flash
 and the configuration format from the [Windows updater](../win_updater).
 It leaves the firmware source and the Windows updater unchanged.
 
-**Physical USB testing on one LM-EA9.** On 2026-12-13, two independent
-108 KiB backups agreed byte for byte. The Windows release template for 2.5.0
-and the upstream encoder reproduced all 27,840 installed application bytes
-using the recovered settings. The Mac review marked all eight slots unchanged.
-The adapter acknowledged all 449 reports during one macOS write that added
-three lens profiles and retained a fourth. Read-back after reconnecting is
-pending. On-camera autofocus performance remains untested.
-Start with a USB read and keep the Windows updater available.
+**USB write and read-back verified on one LM-EA9.** On 2026-12-13, two
+independent 108 KiB backups matched before a single macOS write of 2.5.0.
+The adapter acknowledged all 449 reports. After USB reconnection,
+**Read & Verify** matched all 27,840 application bytes. An independent
+comparison with the original backup found changes only in the three newly
+populated slots. The fourth profile, saved selection and homing record were
+unchanged. This test covers one adapter and release. On-camera autofocus
+performance remains untested.
 
 ## Build and open
 

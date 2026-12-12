@@ -28,15 +28,17 @@ Mac app loaded the settings and reported all eight slots unchanged.
 
 The same app then wrote 2.5.0 once with the existing hardware setting,
 adding three comparison profiles to empty slots and retaining the original
-fourth slot. The adapter acknowledged all 449 reports. A read-back after
-USB reconnection is pending. Keep the app open and the adapter off camera.
+fourth slot. The adapter acknowledged all 449 reports. After a physical
+USB reconnect, **Read & Verify** matched all 27,840 application bytes.
+The upstream encoder independently reproduced the installed image. Across
+the full 110,592-byte backup, all 726 changed bytes fell within the three
+new slots. The original fourth slot, both copies of its saved selection
+and the homing row were unchanged. The USB test is complete.
 
 ## Next test
 
-Reconnect the same adapter and choose **Read & Verify**. Do not repeat the
-write. Compare the new backup with the intended application and the original
-backup, including the preserved slot and saved selection, before camera use.
-
-Use AF-C for on-camera comparisons. Keep the 35 mm baseline until repeat
+Compare the three installed profiles on camera with
+[matched AF-C exposures](../tools/macos/README.md#compare-af-results-on-the-nokton-35-mm-f12-iii).
+No further write is needed. Keep the 35 mm baseline until repeat
 off-axis tests support a different setting. The comparison ranks photographs
 and cannot identify the physical exit pupil from the adapter.
