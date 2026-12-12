@@ -27,6 +27,8 @@ final class UpdaterModel: ObservableObject {
     @Published var calibration = Calibration()
     @Published var photoError: String?
     private let catalog: Firmware?
+    // A file is an offline comparison only. It never qualifies as a USB backup.
+    private var offlineReference: (name: String, settings: Settings)?
 
     init() {
         do {
@@ -54,18 +56,20 @@ final class UpdaterModel: ObservableObject {
         warning = problem
     }
 
-    func use(_ slots: [Lens], source: Settings? = nil) {
+    @discardableResult
+    func use(_ slots: [Lens], source: Settings? = nil) -> Bool {
         if draft.lenses != slots && draft.lenses != Settings().lenses && draft.lenses != Calibration.slots {
             let alert = NSAlert()
             alert.messageText = "Replace the edited lens table?"
             alert.informativeText = "This changes the draft on this Mac only."
             alert.addButton(withTitle: "Replace Draft")
             alert.addButton(withTitle: "Cancel")
-            guard alert.runModal() == .alertFirstButtonReturn else { return }
+            guard alert.runModal() == .alertFirstButtonReturn else { return false }
         }
         if let source { draft = source }
         else { draft.lenses = slots }
         page = .updater
+        return true
     }
 
     private func transfer(_ text: String, work: @escaping (@escaping (Double) -> Void) throws -> Backup?,
@@ -101,7 +105,7 @@ final class UpdaterModel: ObservableObject {
         guard let catalog else { return }
         let panel = NSOpenPanel()
         panel.directoryURL = folder
-        panel.message = "Load settings from an EA9 backup. This only updates the draft."
+        panel.message = "Load settings into the draft. Offline Preview compares edits with this backup."
         panel.canChooseDirectories = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
@@ -109,8 +113,9 @@ final class UpdaterModel: ObservableObject {
             guard bytes.count == Bootloader.end - Bootloader.base, let settings = catalog.recognize(bytes) else {
                 throw EA9Error("Select a 108 KiB application backup matching the 2.4.0 or 2.5.0 release.")
             }
-            use(settings.lenses, source: settings)
-            if draft == settings { notify("Draft loaded from \(url.lastPathComponent). No USB changes.") }
+            guard use(settings.lenses, source: settings) else { return }
+            offlineReference = (url.lastPathComponent, settings)
+            notify("Draft loaded from \(url.lastPathComponent). No USB changes.")
         } catch { notify(error.localizedDescription, problem: true) }
     }
 
@@ -149,25 +154,33 @@ final class UpdaterModel: ObservableObject {
         let s = plan.settings
         let same = backup?.bytes.starts(with: plan.image) ?? false
         alert.messageText = backup == nil ? "Offline preview" : same ? "Already installed" : "Write to the LM-EA9?"
-        var lines = ["\(s.release.label)   ·   Hardware \(s.hardware)", s.summary]
+        let current = backup == nil ? offlineReference?.settings : installed
+        let table = NSHostingView(rootView: LensReview(existing: current, plan: plan))
+        table.frame.size = table.fittingSize
+        alert.accessoryView = table
+        var lines = ["\(s.release.label)   ·   Hardware \(s.hardware)"]
+        if backup == nil {
+            lines.append(offlineReference.map { "Comparing with backup file \($0.name)." }
+                         ?? "Existing slots are unknown. Load a backup to compare them.")
+        }
         if s.release == .preview {
             lines.append("Prerelease. New homing is untested on version 1 hardware.")
         }
-        if let current = installed {
+        if let current {
             if current.release != s.release { lines.append("Firmware change from \(current.release.rawValue) to \(s.release.rawValue).") }
             if current.hardware != s.hardware { lines.append("Hardware setting changes from \(current.hardware) to \(s.hardware).") }
         } else if backup != nil { lines.append("Existing firmware unrecognized. Confirm this is an LM-EA9.") }
         guard let saved = backup, !same else {
             lines.append(same ? "The exact image and lens table already match. No write needed." :
                            "Read and back up the USB adapter to enable writing.")
-            alert.informativeText = lines.joined(separator: "\n\n")
+            alert.informativeText = lines.joined(separator: "\n")
             alert.addButton(withTitle: "Done")
             alert.runModal()
             return
         }
         lines.append("This replaces the application and all eight lens slots. Empty rows clear slots. Confirm the hardware setting. The Mac USB write path is experimental. Do not unplug or close the lid during transfer.")
         alert.alertStyle = .warning
-        alert.informativeText = lines.joined(separator: "\n\n")
+        alert.informativeText = lines.joined(separator: "\n")
         alert.addButton(withTitle: "Cancel")
         alert.addButton(withTitle: "Write Firmware").hasDestructiveAction = true
         guard alert.runModal() == .alertSecondButtonReturn else { return }

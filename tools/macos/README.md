@@ -57,6 +57,23 @@ reconstructs the configuration from a known template. It never streams a raw
 dump or restores motor calibration, logs or the bootloader. A fresh USB read
 is required before writing to a reconnected device.
 
+### Review all eight slots offline
+
+Use **Load Backup** to start from a recognized file, edit the draft and open
+**Preview**. The dialog names the comparison file. When a USB backup is
+present, **Review Write** always compares against that USB read, even after
+you load another file into the draft. A file alone never enables writing.
+
+Each camera selector shows the existing and proposed lens name, focal length
+and exit pupil. **Add**, **Change** and **Clear** identify the affected
+selectors above the table. Scroll to read long names. **Empty** means a known
+blank slot. Without a recognized reference the existing values are **Unknown**,
+and a proposed blank says **May clear**.
+
+The proposed column shows the actual prepared settings. It resolves **Auto**
+and default names. Firmware 2.4.0 places a lone lens at f/2.5 even when you
+entered it in a different row.
+
 ## Exit pupil distance (出瞳距)
 
 Look into the back of the lens. The apparent aperture is the
@@ -127,7 +144,9 @@ the embedded firmware SHA-256, application vectors, camera version and default
 lens block. It generates the optical lookup table with [gen_optical.py](../gen_optical.py).
 All build products stay in the ignored `build/` directory.
 
-Tests compare complete single, multiple and test-slot images with the
+Tests compare all eight review rows against synthetic backups, including
+unknown settings and single-lens placement. They compare complete single,
+multiple and test-slot images with the
 [reference encoder](../win_updater/cfgblock.py), simulate USB exchanges including
 failed reads and interrupted writes, and check ranking, inconclusive cases
 and EXIF grouping with synthetic PNG and JPEG targets.

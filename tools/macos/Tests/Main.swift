@@ -18,6 +18,7 @@ struct RunTests {
         }
         let resources = URL(fileURLWithPath: args[1])
         let output = URL(fileURLWithPath: args[2])
+        try testLensReview(resources)
         try testUSB(resources, output)
         try testPhotos(output)
     }
