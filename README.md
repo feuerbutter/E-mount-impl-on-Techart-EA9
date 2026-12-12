@@ -4,7 +4,8 @@
 SwiftUI interface, USB backup, read-back verification, and a photo comparison
 for the Voigtländer VM Nokton 35 mm F1.2 III. This fork packages the original
 [2.4.0 and 2.5.0 firmware](https://github.com/weiziqian/E-mount-impl-on-Techart-EA9/releases).
-Mac USB writes still need physical testing. Begin with **Read & Back Up**.
+Begin with **Read & Back Up**. After a write, reconnect the same adapter
+and use **Read & Verify** before mounting it on a camera.
 
 ## Upstream project
 

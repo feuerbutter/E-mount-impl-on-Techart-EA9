@@ -24,16 +24,19 @@ On 2026-12-13, one physical LM-EA9 returned 2.5.0 on CHECK. The initial
 build and the rebuilt `cfa62e6` version made identical 110,592-byte USB
 backups. The Windows release image with the decoded configuration packed
 by `cfgblock.py` matched the 27,840-byte application exactly. The current
-Mac app loaded the settings and reported all eight slots unchanged. The
-test sent only CHECK and READ. Physical writes, post-write verification
-and real camera performance remain untested.
+Mac app loaded the settings and reported all eight slots unchanged.
+
+The same app then wrote 2.5.0 once with the existing hardware setting,
+adding three comparison profiles to empty slots and retaining the original
+fourth slot. The adapter acknowledged all 449 reports. A read-back after
+USB reconnection is pending. Keep the app open and the adapter off camera.
 
 ## Next test
 
-After a reconnect, repeat **Read & Back Up**. Preserve any existing slots
-needed for comparison. The three-slot preset replaces the entire draft.
-Only proceed with a separately approved write after reviewing all eight
-slots. Reconnect the same adapter afterward for **Read & Verify**.
+Reconnect the same adapter and choose **Read & Verify**. Do not repeat the
+write. Compare the new backup with the intended application and the original
+backup, including the preserved slot and saved selection, before camera use.
+
 Use AF-C for on-camera comparisons. Keep the 35 mm baseline until repeat
 off-axis tests support a different setting. The comparison ranks photographs
 and cannot identify the physical exit pupil from the adapter.
