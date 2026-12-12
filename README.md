@@ -1,5 +1,13 @@
 # E-mount AF implementation on the Techart LM-EA9
 
+**macOS fork** · [Build and use EA9 Updater](tools/macos/README.md) for a native
+SwiftUI interface, USB backup, read-back verification, and a photo comparison
+for the Voigtländer VM Nokton 35 mm F1.2 III. This fork packages the original
+[2.4.0 and 2.5.0 firmware](https://github.com/weiziqian/E-mount-impl-on-Techart-EA9/releases).
+Mac USB writes still need physical testing. Begin with **Read & Back Up**.
+
+## Upstream project
+
 A working, readable implementation of the Sony E-mount lens protocol — including
 autofocus — running on real hardware.
 

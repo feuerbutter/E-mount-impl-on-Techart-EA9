@@ -73,6 +73,11 @@ func testUSB(_ resources: URL, _ output: URL) throws {
         let link = TestAdapter(source)
         let boot = Bootloader(channel: link)
         let saved = try boot.backUp(to: output) { _ in }
+        let reopened = try Data(contentsOf: saved.file)
+        precondition(catalog.recognize(reopened) == original)
+        let sweep = try catalog.prepare(Settings(release: release, hardware: 2, lenses: Calibration.slots))
+        precondition(catalog.recognize(sweep.image)?.lenses == Calibration.slots)
+        try sweep.image.write(to: output.appendingPathComponent("\(release.rawValue)-sweep.bin"))
         precondition(saved.bytes == link.bytes && saved.record == "0.0.0" && link.declared == nil)
         precondition(link.reports.count == 1729 && link.reports[1][6...9].elementsEqual([0, 0x50, 0, 0]))
         precondition(link.reports.last![6...9].elementsEqual([0xc0, 0xff, 1, 0]))
