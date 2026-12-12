@@ -4,10 +4,12 @@ This native Mac port uses the LM-EA9 USB protocol from [ea9flash.py](../ea9flash
 and the configuration format from the [Windows updater](../win_updater).
 It leaves the firmware source and the Windows updater unchanged.
 
-**Hardware validation is pending.** The Mac build has been exercised with
-simulated transfers and synthetic photographs. Start with a USB read. Keep
-the Windows updater available until the write and read-back path has been
-tested on your adapter.
+**Physical USB reads verified on one LM-EA9.** On 2026-12-13, two independent
+108 KiB backups agreed byte for byte. The Windows release template for 2.5.0
+and the upstream encoder reproduced all 27,840 installed application bytes
+using the recovered settings. The Mac review marked all eight slots unchanged.
+Physical USB writes and verification after a new write remain untested.
+Start with a USB read and keep the Windows updater available.
 
 ## Build and open
 
@@ -95,6 +97,9 @@ extension. It cannot learn the lens's infinity value by itself.
 The **30 / 35 / 40 mm test** preset replaces the draft with three slots.
 All three use a 35 mm focal length. A single installation lets you switch
 on the camera. No firmware writes are needed between sets of photos.
+The preset leaves all five other slots blank. To retain an existing profile
+in any of those slots, copy it back into the draft before writing and check
+the review for any unintended **Clear** or **Change** entries.
 
 | Camera selector | Exit pupil setting | Lens name suffix |
 | --- | ---: | --- |

@@ -1,6 +1,6 @@
 # EA9 Updater for macOS
 
-Updated 2026-12-12. The maintained checkout is
+Updated 2026-12-13. The maintained checkout is
 `~/Workspace/E-mount-impl-on-Techart-EA9` on the development Mac.
 Branch `main` tracks [feuerbutter's fork](https://github.com/feuerbutter/E-mount-impl-on-Techart-EA9).
 Upstream is [weiziqian](https://github.com/weiziqian/E-mount-impl-on-Techart-EA9),
@@ -19,15 +19,21 @@ multiple and three-slot profiles on both releases. Simulated 64-byte USB
 sessions cover backup, pre-write checks, the 449-report transfer and
 interruption. Live UI checks cover offline preview, reopening a simulated
 backup, switching views and scoring manual and EXIF-tagged synthetic sets.
-No physical adapter was present. No real write, flash read-back, camera
-behavior or measured exit pupil result is established.
+
+On 2026-12-13, one physical LM-EA9 returned 2.5.0 on CHECK. The initial
+build and the rebuilt `cfa62e6` version made identical 110,592-byte USB
+backups. The Windows release image with the decoded configuration packed
+by `cfgblock.py` matched the 27,840-byte application exactly. The current
+Mac app loaded the settings and reported all eight slots unchanged. The
+test sent only CHECK and READ. Physical writes, post-write verification
+and real camera performance remain untested.
 
 ## Next test
 
-Start with **Read & Back Up** on one bare LM-EA9 and check the recognized
-release, hardware setting and slots against the known Windows configuration.
-Keep firmware changes separate from that test. A write needs an explicit
-review of every slot and a subsequent USB reconnect for **Read & Verify**.
+After a reconnect, repeat **Read & Back Up**. Preserve any existing slots
+needed for comparison. The three-slot preset replaces the entire draft.
+Only proceed with a separately approved write after reviewing all eight
+slots. Reconnect the same adapter afterward for **Read & Verify**.
 Use AF-C for on-camera comparisons. Keep the 35 mm baseline until repeat
 off-axis tests support a different setting. The comparison ranks photographs
 and cannot identify the physical exit pupil from the adapter.
